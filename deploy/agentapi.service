@@ -1,0 +1,21 @@
+# /etc/systemd/system/agentapi.service
+[Unit]
+Description=AgentAPI and web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agentapi
+WorkingDirectory=/opt/agentapi/frontend
+EnvironmentFile=-/opt/agentapi/frontend/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3000
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
